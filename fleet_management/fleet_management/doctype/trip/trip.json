@@ -1,7 +1,6 @@
 {
  "actions": [],
  "allow_bulk_edit": 1,
- "allow_rename": 1,
  "creation": "2026-12-11 12:40:45.923176",
  "doctype": "DocType",
  "engine": "InnoDB",
@@ -65,6 +64,7 @@
    "options": "Planned\nIn Progress\nCompleted\nCancelled"
   },
   {
+   "fetch_from": "vehicle.vehicle_name",
    "fieldname": "trip_reference",
    "fieldtype": "Data",
    "label": "Trip Reference"
@@ -73,7 +73,7 @@
  "grid_page_length": 50,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-11 13:19:26.678921",
+ "modified": "2026-12-11 16:18:38.504757",
  "modified_by": "Administrator",
  "module": "Fleet Management",
  "name": "Trip",
@@ -98,5 +98,6 @@
  "sort_field": "creation",
  "sort_order": "DESC",
  "states": [],
- "title_field": "vehicle"
+ "title_field": "trip_reference",
+ "track_changes": 1
 }
