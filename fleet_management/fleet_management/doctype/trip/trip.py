@@ -1,7 +1,8 @@
 # Copyright (c) 2026, Raman Mishra and contributors
 # For license information, please see license.txt
 
-# import frappe
+import frappe
+from frappe import _
 from frappe.model.document import Document
 
 
@@ -10,7 +11,6 @@ class Trip(Document):
 	# This code is auto-generated. Do not modify anything in this block.
 
 	from typing import TYPE_CHECKING
-
 	if TYPE_CHECKING:
 		from frappe.types import DF
 
@@ -24,4 +24,28 @@ class Trip(Document):
 		vehicle: DF.Link
 	# end: auto-generated types
 
-	_DOCTYPE_NAME = "Trip"
+		_DOCTYPE_NAME = "Trip"
+
+	def validate(self):
+		active_statuses = ["Planned", "In Progress"]
+		current_status = self.status or "Planned"
+
+		# Completed and cancelled trips do not block a vehicle.
+		if not self.vehicle or current_status not in active_statuses:
+			return
+
+		filters = {
+			"vehicle": self.vehicle,
+			"status": ["in", active_statuses],
+		}
+
+		# Exclude this Trip when it is being edited.
+		if not self.is_new():
+			filters["name"] = ["!=", self.name]
+
+		active_trip = frappe.db.exists("Trip", filters)
+
+		if active_trip:
+			frappe.throw(
+				_("This vehicle already has an active trip: {0}").format(active_trip)
+			)
